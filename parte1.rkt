@@ -24,7 +24,8 @@
            (atualiza-palavra plava (rest lista)))]))
 
 (define aIecrim(list "alecrim" "alecrim" "dourado" "que" "nasceu" "no" "campo" "sem" "ser" "semeado" "alecrim" "alecrim" "dourado"
-"nasceu" "no" "campo" "sem" "ser" "semeado"))
+"nasceu" "no" "campo" "sem" "ser" "semeado" "foi" "meu" "amor" "que" "me" "disse" "assim" "que" "a" "flor" "do" "campo" "era" "o" "alecrim" "foi"
+"meu" "amor" "que" "me" "disse" "assim" "que" "a" "flor" "do" "campo" "era" "o" "alecrim"))
 
 
 ;;Função principal que recebe uma lista de string e uma lista vazia
