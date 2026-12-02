@@ -1,13 +1,14 @@
 #lang racket
-
+(require "Ordenacao.rkt")
 ;;funcao que recebe a string contendo as palavras a serem contadas e retorna
 ;;a string a ser escrita no arquivo de saida, onde essa string eh formada
 ;;por n linhas, onde cada linha contem uma palavra e sua contagem de aparicao na
 ;;string de entrada.
 ;; string inteiro -> string
 (define (conta-palavras text n)
-  text)
-
+ (formatarArquivo 
+                 (merge-sort(
+                             ctloga-palavra (string-split text) '()))n))
 
 
 ;;Parser de argumentos da linha de comando

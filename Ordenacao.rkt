@@ -1,7 +1,19 @@
 #lang racket
 (require rackunit)
+
 (struct dicio ( palavra contagem) #:transparent)
 (struct lista-dividida(esq dir))
+
+(provide formatarArquivo merge-sort ctloga-palavra)
+;;Cria-se uma estrutura de dados que contém uma palavra
+;;e seu número de ocorrências
+(struct dicio ( palavra contagem) #:transparent)
+
+;;Struct auxiliar para ordenação
+(struct lista-dividida(esq dir))
+
+;;Fnções auxiliares
+
 (define (divide-lista lista)
   (define (aux lista tamanho)
     (cond
@@ -48,6 +60,31 @@
 
 
 
+
+
+;;Função auxiliar que verifica se uma palavra está na lista de contagens atual
+(define (atualiza-palavra plava lista)
+  (cond
+    [(empty? lista)
+     (list (dicio plava 1))]
+    [(string=? plava (dicio-palavra (first lista)))
+     (cons (dicio (dicio-palavra (first lista)) (add1 (dicio-contagem (first lista))))
+           (rest lista))]
+    [else
+     (cons (first lista)
+           (atualiza-palavra plava (rest lista)))]))
+
+;;Função principal que recebe uma lista de string e uma lista vazia
+(define (ctloga-palavra listring lista-dicio)
+  (cond
+    [(empty? listring)
+     lista-dicio]
+    [else
+     (let([listemp (atualiza-palavra(first listring) lista-dicio)]) 
+      (ctloga-palavra (rest listring) listemp))]))
+
+;;Formata o texo de entrada no formato lista de dícios
+
 (define (formatarArquivo listaDicio n)
 (cond[(= n 0)""]
      [else (string-append
@@ -59,7 +96,10 @@
 
 
   ))
+
 (define (conta-palavras text n)
  (formatarArquivo (
                  (merge-sort(
                              ctloga-palavra (string-split text) '())n))))
+
+
