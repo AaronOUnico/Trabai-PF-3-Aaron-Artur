@@ -8,18 +8,30 @@
 ;;Cria-se uma função que receba uma string grande(Texto)
 ;;que separa um texto por "palavras"
 
-(define (empty-string? branco)
-  (string=? branco ""))
 
+(define contagens(list (dicio "amor" 1) (dicio "beijo" 2) (dicio "carro" 1)))
 
-(define (morf-esta? mor dicios)
+;;Função auxiliar que verifica se uma palavra está na lista de contagens atual
+(define (atualiza-palavra plava lista)
   (cond
-    [(empty-string? mor)
-     (verso)]
-    [(string=? mor (first dicio-palavra dicios))
-     (add1 (first dicio-contagem))]
+    [(empty? lista)
+     (list (dicio plava 1))]
+    [(string=? plava (dicio-palavra (first lista)))
+     (cons (dicio (dicio-palavra (first lista)) (add1 (dicio-contagem (first lista))))
+           (rest lista))]
     [else
-     (morf-esta? (rest dicio-palavra dicios))]))
-(define (lista-dicio verso)
+     (cons (first lista)
+           (atualiza-palavra plava (rest lista)))]))
+
+(define aIecrim(list "alecrim" "alecrim" "dourado" "que" "nasceu" "no" "campo" "sem" "ser" "semeado" "alecrim" "alecrim" "dourado"
+"nasceu" "no" "campo" "sem" "ser" "semeado"))
+
+
+;;Função principal que recebe uma lista de string e uma lista vazia
+(define (ctloga-palavra listring lista-dicio)
   (cond
-    [(empty-string? (first))]))
+    [(empty? listring)
+     lista-dicio]
+    [else
+     (let([listemp (atualiza-palavra(first listring) lista-dicio)]) 
+      (ctloga-palavra (rest listring) listemp))]))
